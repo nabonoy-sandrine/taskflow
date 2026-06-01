@@ -1,9 +1,8 @@
-
 import { Link } from 'react-router-dom'
 
 function TaskCard({ task }) {
   return (
-    <Link to={`/task/${task.id}`} style={{ textDecoration: "none", color: "black" }}>
+    <Link to={`/task/${task._id}`} style={{ textDecoration: "none", color: "black" }}>
       <div style={{
         border: "1px solid #ccc",
         borderRadius: "8px",
@@ -12,9 +11,9 @@ function TaskCard({ task }) {
         backgroundColor: "#f9f9f9",
         cursor: "pointer"
       }}>
-        <h2>{task.titre}</h2>
+        <h2>{task.title}</h2>
         <p>{task.description}</p>
-        <p>Statut : <strong>{task.statut}</strong></p>
+        <p>Statut : <strong>{task.status}</strong></p>
       </div>
     </Link>
   )

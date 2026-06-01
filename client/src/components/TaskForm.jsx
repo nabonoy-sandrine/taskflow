@@ -1,31 +1,30 @@
+
 import { useState } from 'react'
 
 function TaskForm({ onAddTask }) {
-  const [titre, setTitre] = useState('')
+  const [title, setTitle] = useState('')
   const [description, setDescription] = useState('')
-  const [statut, setStatut] = useState('A faire')
+  const [status, setStatus] = useState('A faire')
 
   const handleSubmit = (e) => {
     e.preventDefault()
 
-    // Vérification titre obligatoire
-    if (titre === "") {
+    if (title === "") {
       alert("Le titre est obligatoire !")
       return
     }
 
     const nouvelleTache = {
-      id: Date.now(),
-      titre,
+      title,
       description,
-      statut
+      status
     }
 
     onAddTask(nouvelleTache)
 
-    setTitre('')
+    setTitle('')
     setDescription('')
-    setStatut('A faire')
+    setStatus('A faire')
   }
 
   return (
@@ -33,8 +32,8 @@ function TaskForm({ onAddTask }) {
       <input
         type="text"
         placeholder="Titre"
-        value={titre}
-        onChange={(e) => setTitre(e.target.value)}
+        value={title}
+        onChange={(e) => setTitle(e.target.value)}
       />
       <br /><br />
       <textarea
@@ -44,8 +43,8 @@ function TaskForm({ onAddTask }) {
       />
       <br /><br />
       <select
-        value={statut}
-        onChange={(e) => setStatut(e.target.value)}
+        value={status}
+        onChange={(e) => setStatus(e.target.value)}
       >
         <option>A faire</option>
         <option>En cours</option>
